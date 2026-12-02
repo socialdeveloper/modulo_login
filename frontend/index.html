@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo de Autenticación | Login con Diccionario</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <!-- Encabezado -->
+        <header class="encabezado">
+            <span class="encabezado__etiqueta">SENA / Módulo de Programación</span>
+            <h1 class="encabezado__titulo">Módulo de Autenticación</h1>
+            <p class="encabezado__subtitulo">Sistema de Login con Diccionario, IF/ELSE Lineal y APIs</p>
+        </header>
+
+        <div class="cuadricula-modulo">
+            <!-- Sección Izquierda: Tarjeta de Formulario de Login -->
+            <section class="tarjeta tarjeta--login" id="seccionLogin">
+                <div class="tarjeta__cabecera">
+                    <div class="icono-candado">🔐</div>
+                    <h2 class="tarjeta__titulo">Iniciar Sesión</h2>
+                    <p class="tarjeta__descripcion">Ingresa tus credenciales para acceder al sistema</p>
+                </div>
+
+                <!-- Caja de Alerta Dinámica -->
+                <div id="cajaAlerta" class="alerta alerta--oculta" role="alert"></div>
+
+                <form id="formularioLogin" class="formulario" autocomplete="off">
+                    <div class="formulario__grupo">
+                        <label for="inputUsuario" class="formulario__label">Usuario:</label>
+                        <div class="formulario__input-wrapper">
+                            <input 
+                                type="text" 
+                                id="inputUsuario" 
+                                class="formulario__input" 
+                                placeholder="Ej: julio, fernando, diego" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <div class="formulario__grupo">
+                        <label for="inputPassword" class="formulario__label">Contraseña:</label>
+                        <div class="formulario__input-wrapper">
+                            <input 
+                                type="password" 
+                                id="inputPassword" 
+                                class="formulario__input" 
+                                placeholder="Ingresa tu contraseña" 
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btnIngresar" class="boton boton--primario">
+                        <span id="textoBoton">Ingresar al Sistema</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Sección Izquierda (Alternativa): Tarjeta de Sesión Iniciada (Dashboard) -->
+            <section class="tarjeta tarjeta--dashboard tarjeta--oculta" id="seccionDashboard">
+                <div class="tarjeta__cabecera">
+                    <div class="icono-check">🎉</div>
+                    <h2 class="tarjeta__titulo" id="dashSaludo">¡Bienvenido!</h2>
+                    <p class="tarjeta__descripcion">Has iniciado sesión correctamente</p>
+                </div>
+
+                <div class="usuario-detalle">
+                    <div class="usuario-detalle__fila">
+                        <span class="usuario-detalle__clave">Nombre:</span>
+                        <span class="usuario-detalle__valor" id="dashNombre">-</span>
+                    </div>
+                    <div class="usuario-detalle__fila">
+                        <span class="usuario-detalle__clave">Usuario:</span>
+                        <span class="usuario-detalle__valor" id="dashUsuario">-</span>
+                    </div>
+                    <div class="usuario-detalle__fila">
+                        <span class="usuario-detalle__clave">Correo:</span>
+                        <span class="usuario-detalle__valor" id="dashCorreo">-</span>
+                    </div>
+                    <div class="usuario-detalle__fila">
+                        <span class="usuario-detalle__clave">Rol:</span>
+                        <span class="badge" id="dashRol">-</span>
+                    </div>
+                    <div class="usuario-detalle__fila">
+                        <span class="usuario-detalle__clave">Permisos:</span>
+                        <span class="usuario-detalle__valor" id="dashPermisos">-</span>
+                    </div>
+                    <div class="usuario-detalle__fila">
+                        <span class="usuario-detalle__clave">Estado:</span>
+                        <span class="badge badge--activo" id="dashEstado">-</span>
+                    </div>
+                </div>
+
+                <button id="btnCerrarSesion" class="boton boton--secundario">
+                    Cerrar Sesión
+                </button>
+            </section>
+
+            <!-- Sección Derecha: Información de los 3 usuarios de prueba -->
+            <aside class="tarjeta tarjeta--info">
+                <div class="tarjeta__cabecera">
+                    <div class="icono-db">🗂️</div>
+                    <h3 class="tarjeta__subtitulo">Usuarios en el Diccionario</h3>
+                    <p class="tarjeta__descripcion">Haz clic en un usuario para autocompletar el formulario de prueba</p>
+                </div>
+
+                <div class="usuarios-lista" id="contenedorUsuarios">
+                    <!-- Tarjeta Usuario 1 -->
+                    <div class="usuario-item" onclick="llenarFormulario('julio', '123')">
+                        <div class="usuario-item__header">
+                            <span class="usuario-item__nombre">Julio Flórez</span>
+                            <span class="badge badge--admin">Admin</span>
+                        </div>
+                        <p class="usuario-item__meta">Usuario: <strong>julio</strong> | Clave: <strong>123</strong></p>
+                        <span class="usuario-item__estado estado--activo">● Cuenta Activa</span>
+                    </div>
+
+                    <!-- Tarjeta Usuario 2 -->
+                    <div class="usuario-item" onclick="llenarFormulario('fernando', '456')">
+                        <div class="usuario-item__header">
+                            <span class="usuario-item__nombre">Fernando Ruiz</span>
+                            <span class="badge badge--editor">Editor</span>
+                        </div>
+                        <p class="usuario-item__meta">Usuario: <strong>fernando</strong> | Clave: <strong>456</strong></p>
+                        <span class="usuario-item__estado estado--activo">● Cuenta Activa</span>
+                    </div>
+
+                    <!-- Tarjeta Usuario 3 -->
+                    <div class="usuario-item usuario-item--inactivo" onclick="llenarFormulario('diego', '789')">
+                        <div class="usuario-item__header">
+                            <span class="usuario-item__nombre">Diego Morales</span>
+                            <span class="badge badge--usuario">Usuario</span>
+                        </div>
+                        <p class="usuario-item__meta">Usuario: <strong>diego</strong> | Clave: <strong>789</strong></p>
+                        <span class="usuario-item__estado estado--inactivo">● Inactivo (Prueba de restricción)</span>
+                    </div>
+                </div>
+
+                <div class="nota-tecnica">
+                    <h4>💡 Estructuras aplicadas:</h4>
+                    <ul>
+                        <li><strong>Diccionario:</strong> 3 usuarios estructurados con credenciales y roles.</li>
+                        <li><strong>IF/ELSE lineal:</strong> Operadores ternarios para validaciones, mensajes y clases dinámicas.</li>
+                        <li><strong>Demás estructuras:</strong> Funciones, bucles for, manejo de errores y DOM.</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
